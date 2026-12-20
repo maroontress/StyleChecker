@@ -41,7 +41,8 @@ public static class Diagnostics
         var treeSet = documents.Select(d => d.GetSyntaxTreeAsync().Result)
             .ToFrozenSet();
         var options = new CSharpCompilationOptions(
-            OutputKind.DynamicallyLinkedLibrary);
+                OutputKind.DynamicallyLinkedLibrary)
+            .WithAllowUnsafe(atmosphere.AllowUnsafe);
         IEnumerable<MetadataReference> references
             = [Projects.NewReference<UnusedAttribute>()];
         var excludeIdSet = atmosphere.ExcludeIds
