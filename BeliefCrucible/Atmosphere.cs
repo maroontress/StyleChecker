@@ -26,6 +26,10 @@ using Microsoft.CodeAnalysis.CSharp;
 /// <param name="LangVersion">
 /// The language version.
 /// </param>
+/// <param name="AllowUnsafe">
+/// The value indicating whether unsafe code is allowed, which corresponds to
+/// the <c>AllowUnsafeBlocks</c> MSBuild property.
+/// </param>
 /// <remarks>
 /// The filenames of the source files are automatically generated as
 /// <c>Test0.cs</c>, <c>Test1.cs</c>, and so on. In general, these filenames
@@ -42,7 +46,8 @@ public record class Atmosphere(
     string? ConfigText,
     bool ForceLocationValid,
     DocumentationMode DocumentationMode,
-    LanguageVersion LangVersion)
+    LanguageVersion LangVersion,
+    bool AllowUnsafe = false)
 {
     /// <summary>
     /// The immutable empty string array, representing for ignoring no
@@ -65,7 +70,8 @@ public record class Atmosphere(
             null,
             false,
             DocumentationMode.Parse,
-            LanguageVersion.CSharp13)
+            LanguageVersion.CSharp13,
+            false)
     {
     }
 
@@ -153,4 +159,16 @@ public record class Atmosphere(
     /// </returns>
     public Atmosphere WithLangVersion(LanguageVersion version)
         => this with { LangVersion = version };
+
+    /// <summary>
+    /// Returns a new atmosphere with the specified unsafe code allowance.
+    /// </summary>
+    /// <param name="allowUnsafe">
+    /// The value indicating whether unsafe code is allowed.
+    /// </param>
+    /// <returns>
+    /// The new atmosphere.
+    /// </returns>
+    public Atmosphere WithAllowUnsafe(bool allowUnsafe)
+        => this with { AllowUnsafe = allowUnsafe };
 }
